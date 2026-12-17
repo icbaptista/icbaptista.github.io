@@ -9,5 +9,6 @@ const { item } = Astro.props;
     <div class="what">{item.what}</div>
     <div class="where">{item.where}</div>
     {item.desc && <p class="desc">{item.desc}</p>}
+    {item.links && <p class="entry-links">{item.links.map((l) => <a href={l.href}>[{l.label}]</a>)}</p>}
   </div>
 </div>
