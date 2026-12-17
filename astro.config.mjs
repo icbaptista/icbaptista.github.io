@@ -6,4 +6,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://icbaptista.github.io',
   base: '/',
+  // Keep CSS in files (never inline) so the Content-Security-Policy can forbid inline styles.
+  build: { inlineStylesheets: 'never' },
 });

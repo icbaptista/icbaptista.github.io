@@ -1,0 +1,9 @@
+# Weekly pull requests when the site's dependencies or workflow actions have updates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

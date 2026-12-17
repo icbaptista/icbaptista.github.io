@@ -10,7 +10,6 @@
   --link: #a9bcd6;      /* steel blue */
   --serif: 'EB Garamond', Garamond, Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --black: 'UnifrakturMaguntia', 'EB Garamond', serif;
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 72px; scroll-behavior: smooth; }

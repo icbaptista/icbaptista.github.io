@@ -28,3 +28,11 @@ npm run build    # output in dist/
 
 - `main` — the simple site that is live.
 - `full-site` — blog and interactive demos, merged into `main` when ready.
+
+## Security
+
+- Static site: no server, forms, logins or database.
+- Content-Security-Policy (in `src/layouts/Base.astro`) allows only this site's own scripts, styles and fonts; images also from YouTube thumbnails.
+- Fonts are self-hosted (`@fontsource`), so no third-party requests on page load.
+- Workflow actions are pinned to commit SHAs; Dependabot proposes updates weekly.
+- No phone number, home address or email in the repo.
