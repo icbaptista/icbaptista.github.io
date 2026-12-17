@@ -25,7 +25,7 @@ export const leadership: Entry[] = [
 
 export type Media = {
   year: string;
-  kind: 'Talk' | 'Video' | 'Blog' | 'Press';
+  kind: 'Video' | 'Blog' | 'Press';
   title: string;
   where: string;
   href: string;
@@ -33,13 +33,13 @@ export type Media = {
   credit?: string; // photo credit shown on hover
 };
 
-// Talks, videos, blog posts and press. Newest first. Paste links from LinkedIn's Featured section here.
+// Press, videos and blog posts. Newest first.
 export const media: Media[] = [
   { year: '2024', kind: 'Blog', title: 'From Rural Roots to Digital Dreams: A Journey of Resilience and Innovation', where: 'European Leadership Academy · Alumnae Network', href: 'https://www.europeanleadershipacademy.eu/female-leadership/alumnae-network/vision/4928/from-rural-roots-to-digital-dreams-a-journey-of-resilience-and-innovation/', thumb: '/media/ela-warsaw-2024.jpg', credit: 'European Leadership Academy, Warsaw 2024' },
   { year: '2023', kind: 'Press', title: 'SUSANO, Solo Urbano e iMUNOGEL são os grandes vencedores da edição 2023 do Empreende+', where: 'Universidade de Aveiro news (PT)', href: 'https://www.ua.pt/pt/noticias/16/80872', thumb: '/media/ua-empreende-2023.jpg', credit: 'Universidade de Aveiro' },
   { year: '2022', kind: 'Video', title: 'Aveiro Tech Week | Resumo do dia 14 de outubro', where: 'Aveiro Tech City · YouTube', href: 'https://www.youtube.com/watch?v=Wnpw9fgMmo0', thumb: '/media/aveiro-tech-week-2022.jpg', credit: 'Aveiro Tech City' },
   { year: '2022', kind: 'Press', title: 'Hackathon to help identify sports talent — on our winning team, SmartGains', where: 'Altice Labs blog', href: 'https://www.alticelabs.com/blog/hackathon-to-help-identify-sports-talent/', thumb: '/media/altice-hackathon-2022.jpg', credit: 'Altice Labs' },
-  // More: { year, kind: 'Talk' | 'Video' | 'Blog' | 'Press', title, where, href, thumb?: '/media/....jpg' }
+  // More: { year, kind: 'Video' | 'Blog' | 'Press', title, where, href, thumb?: '/media/....jpg' }
 ];
 
 export const skills: { title: string; items: string[] }[] = [

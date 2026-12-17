@@ -21,7 +21,7 @@ import { experience, education, awards, leadership, media, skills, languages } f
   <section class="block"><Heading n={3} text="Research" />{publications.map((p) => <Pub pub={p} />)}</section>
   <section class="block"><Heading n={4} text="Honours & awards" />{awards.map((i) => <Entry item={i} />)}</section>
   <section class="block"><Heading n={5} text="Leadership" />{leadership.map((i) => <Entry item={i} />)}</section>
-  {media.length > 0 && <section class="block"><Heading n={6} text="Talks & media" /><ul class="media-list">{media.map((m) => <MediaItem item={m} />)}</ul></section>}
+  {media.length > 0 && <section class="block"><Heading n={6} text="In the media" /><ul class="media-list">{media.map((m) => <MediaItem item={m} />)}</ul></section>}
 
   <section class="block">
     <Heading n={media.length > 0 ? 7 : 6} text="Skills" />

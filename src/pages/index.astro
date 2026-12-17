@@ -14,6 +14,7 @@ const [first, ...rest] = profile.bio;
   <section class="hero">
     <img class="plate" src={url(profile.photo)} alt={`Portrait of ${profile.name}`} width="132" height="132" />
     <div>
+      <p class="prompt" aria-hidden="true">~/icbaptista <span class="dollar">$</span> whoami</p>
       <h1 class="name">{profile.name}</h1>
       <p class="role">{profile.role}</p>
       <p class="aff">{profile.affiliation}</p>
@@ -28,7 +29,7 @@ const [first, ...rest] = profile.bio;
     <Heading n={1} text="About" />
     <p class="lede"><span class="drop">{first.charAt(0)}</span>{first.slice(1)}</p>
     {rest.map((p) => <p>{p}</p>)}
-    <p class="interests"><span class="label">Interests:</span> {profile.interests.join(' · ')}</p>
+    <p class="interests"><code><span class="kw">interests</span> = [{profile.interests.map((i, k) => <><span class="str">"{i}"</span>{k < profile.interests.length - 1 && ', '}</>)}]</code></p>
   </section>
 
   <section class="block" id="research">
@@ -43,7 +44,7 @@ const [first, ...rest] = profile.bio;
 
   {media.length > 0 && (
     <section class="block" id="media">
-      <Heading n={4} text="Talks & media" />
+      <Heading n={4} text="In the media" />
       <ul class="media-list">{media.map((m) => <MediaItem item={m} />)}</ul>
     </section>
   )}

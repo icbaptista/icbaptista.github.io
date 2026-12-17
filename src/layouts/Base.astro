@@ -9,6 +9,12 @@ import '../styles/global.css';
 import { profile } from '../data/profile';
 import { url } from '../lib/url';
 import Backdrop from '../components/Backdrop.astro';
+import { execSync } from 'node:child_process';
+
+// Shown in the footer: when and from which commit this page was built.
+const built = new Date().toISOString().slice(0, 10);
+let commit = 'local';
+try { commit = execSync('git rev-parse --short HEAD').toString().trim(); } catch {}
 
 interface Props { title?: string; description?: string }
 const { title, description = `${profile.name} — ${profile.role}, ${profile.affiliation}.` } = Astro.props;
@@ -17,7 +23,7 @@ const nav = [
   { href: '/#about', label: 'about' },
   { href: '/#research', label: 'research' },
   { href: '/#experience', label: 'experience' },
-  { href: '/#media', label: 'talks & media' },
+  { href: '/#media', label: 'media' },
   { href: '/cv', label: 'cv' },
 ];
 ---
@@ -47,7 +53,7 @@ const nav = [
     </header>
     <main class="wrap"><slot /></main>
     <footer class="wrap foot">
-      <span>❦ {profile.name}, {new Date().getFullYear()}</span>
+      <span>❦ {profile.name}, {new Date().getFullYear()} · built {built} from <a href={`https://github.com/icbaptista/icbaptista.github.io/commit/${commit}`}>{commit}</a> with Astro</span>
       <span class="links">{profile.links.map((l) => <a href={url(l.href)}>{l.label}</a>)}</span>
     </footer>
   </body>

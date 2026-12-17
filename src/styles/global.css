@@ -90,3 +90,16 @@ p { margin: 0 0 0.9em; }
 .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 56px; padding-block: 24px 40px; color: var(--muted); font: 13px var(--mono); }
 .foot .links { display: flex; flex-wrap: wrap; gap: 16px; }
 .entry-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 14px var(--mono); margin: 6px 0 0; }
+
+/* nerdy details */
+.prompt { font: 14px var(--mono); color: var(--muted); margin: 0 0 6px; }
+.prompt .dollar { color: var(--wine-text); }
+.interests code { font: 15px/1.7 var(--mono); color: var(--muted); }
+.interests .kw { color: var(--ink); }
+.interests .str { color: #b7c7a3; }
+.pub-links { align-items: flex-start; flex-wrap: wrap; }
+.bib summary { cursor: pointer; color: var(--link); list-style: none; }
+.bib summary::-webkit-details-marker { display: none; }
+.bib[open] summary { margin-bottom: 6px; }
+.bib pre { margin: 0; padding: 12px 14px; background: rgb(0 0 0 / 0.25); border: 1px solid var(--line); overflow-x: auto; font: 13px/1.5 var(--mono); color: var(--ink); max-width: 100%; }
+.bib { flex-basis: 100%; }
