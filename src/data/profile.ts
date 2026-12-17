@@ -12,7 +12,7 @@ export const profile = {
   interests: ['Vision-language models', 'Memory in neural networks', 'Interpretability', 'Multimodal & sustainable AI'],
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/in%C3%AAs-castro-baptista/' },
-    // { label: 'GitHub', href: 'https://github.com/<username>' },
+    { label: 'GitHub', href: 'https://github.com/icbaptista' },
     // { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=<id>' },
     // { label: 'Email', href: 'mailto:<address>' },
   ],
