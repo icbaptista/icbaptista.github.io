@@ -1,0 +1,18 @@
+export type Publication = {
+  title: string;
+  authors: string; // wrap your own name in ** to bold it
+  venue: string;
+  year: number;
+  links?: { label: string; href: string }[];
+  selected?: boolean; // show on the home page
+};
+
+export const publications: Publication[] = [
+  {
+    title: 'Interpretability for Long-Context and Memory-Augmented Video-Language Models: an Episodic Memory Perspective',
+    authors: '**Inês Castro**',
+    venue: 'MSc thesis, Aveiro University · research at the Champalimaud Foundation',
+    year: 2025,
+    selected: true,
+  },
+];

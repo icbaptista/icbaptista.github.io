@@ -1,0 +1,16 @@
+---
+import type { Publication } from '../data/publications';
+interface Props { pub: Publication }
+const { pub } = Astro.props;
+// **Name** -> <strong>Name</strong>; escape the rest
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const authors = esc(pub.authors).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+---
+<article class="pub">
+  <div class="pub-title">{pub.title}</div>
+  <div class="pub-meta" set:html={authors} />
+  <div class="pub-meta">{pub.venue}, {pub.year}</div>
+  {pub.links && pub.links.length > 0 && (
+    <div class="pub-links">{pub.links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  )}
+</article>

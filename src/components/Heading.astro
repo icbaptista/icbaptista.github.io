@@ -1,0 +1,5 @@
+---
+interface Props { id?: string; text: string }
+const { id, text } = Astro.props;
+---
+<h2 class="ornate" id={id}><span>{text}</span></h2>

@@ -1,0 +1,44 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import Pub from '../components/Pub.astro';
+import Heading from '../components/Heading.astro';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+import { experience, education, awards, leadership, skills, languages } from '../data/cv';
+const sections = [
+  { title: 'Experience', items: experience },
+  { title: 'Education', items: education },
+  { title: 'Honours & awards', items: awards },
+  { title: 'Leadership', items: leadership },
+];
+---
+<Base title="CV">
+  <div class="wrap page cv">
+    <aside class="cv-side">
+      <h1 class="name small">Curriculum vitae</h1>
+      <p>{profile.role}<br />{profile.affiliation}</p>
+      {profile.cvPdf && <a class="btn" href={url(profile.cvPdf)}>Download PDF</a>}
+      {skills.map((g) => (
+        <div class="side-block">
+          <h3>{g.title}</h3>
+          <ul class="chips">{g.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+      <div class="side-block">
+        <h3>Languages</h3>
+        {languages.map((l) => <div class="lang"><span>{l.name}</span><span>{l.level}</span></div>)}
+      </div>
+    </aside>
+    <div class="cv-main">
+      {sections.slice(0, 2).map((s) => (
+        <section class="block"><Heading text={s.title} />{s.items.map((i) => <Entry item={i} />)}</section>
+      ))}
+      <section class="block"><Heading text="Research" />{publications.map((p) => <Pub pub={p} />)}</section>
+      {sections.slice(2).map((s) => (
+        <section class="block"><Heading text={s.title} />{s.items.map((i) => <Entry item={i} />)}</section>
+      ))}
+    </div>
+  </div>
+</Base>

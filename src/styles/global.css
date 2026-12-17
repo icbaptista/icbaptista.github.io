@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0a0d;
+  --surface: #141217;
+  --ink: #ebe5d9;       /* bone */
+  --muted: #a8a196;
+  --line: #2a2530;
+  --blood: #8e1b2e;     /* fills, rules */
+  --rose: #e2667a;      /* links and text accents, readable on black */
+  --serif: 'EB Garamond', Garamond, Georgia, serif;
+  --display: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --black: 'UnifrakturMaguntia', 'Cormorant Garamond', serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; color: var(--ink); font: 18px/1.65 var(--serif); overflow-x: clip;
+  background: radial-gradient(ellipse at 50% -10%, #241422 0%, var(--bg) 55%) fixed, var(--bg);
+}
+a { color: var(--rose); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0 0 0.5em; }
+h3 { font-size: 22px; }
+p { margin: 0 0 1em; max-width: 66ch; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-inline: 24px; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 5; background: rgb(11 10 13 / 0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; padding-block: 14px; }
+.brand { font-family: var(--black); font-size: 26px; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--display); font-size: 19px; font-weight: 600; }
+.top nav a { color: var(--muted); text-decoration: none; padding-block: 8px; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero-grid { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; padding-block: 72px 56px; }
+.arch { margin: 0; flex: none; padding: 8px; border: 1px solid var(--blood); border-radius: 999px 999px 6px 6px; }
+.arch img { display: block; width: 220px; height: 290px; object-fit: cover; border-radius: 999px 999px 2px 2px; filter: saturate(0.85) contrast(1.05); }
+.hero-text { flex: 1 1 380px; }
+.name { font-family: var(--black); font-weight: 400; font-size: clamp(56px, 9vw, 96px); line-height: 1; margin: 0 0 12px; }
+.name.small { font-size: clamp(40px, 6vw, 56px); }
+.role { font-family: var(--display); font-size: 26px; font-style: italic; margin: 0 0 4px; }
+.aff { color: var(--muted); margin: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-block; font-family: var(--display); font-size: 19px; font-weight: 600; color: var(--ink); background: var(--blood); border: 1px solid var(--blood); text-decoration: none; padding: 9px 20px; border-radius: 2px; }
+.btn:hover { background: #a8233a; color: #fff; }
+.btn.ghost { background: transparent; border-color: #4a4250; }
+.btn.ghost:hover { border-color: var(--ink); }
+
+/* ornate section heading: ——— ◆ Title ◆ ——— */
+.ornate { display: flex; align-items: center; gap: 16px; font-size: 36px; margin: 0 0 20px; }
+.ornate::before, .ornate::after { content: ''; height: 1px; background: linear-gradient(90deg, transparent, var(--blood)); flex: 1; }
+.ornate::after { background: linear-gradient(90deg, var(--blood), transparent); }
+.ornate span::before, .ornate span::after { content: ''; display: inline-block; width: 7px; height: 7px; background: var(--blood); transform: rotate(45deg); vertical-align: middle; margin: 0 14px; position: relative; top: -3px; }
+
+.block { padding-block: 40px 16px; }
+.about { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.about > div:first-child { flex: 999 1 480px; }
+.about > div:last-child { flex: 1 1 240px; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { border: 1px solid var(--line); background: var(--surface); border-radius: 2px; padding: 2px 12px; font-size: 16px; }
+.note { color: var(--muted); font-style: italic; margin-top: 12px; }
+
+/* entries */
+.entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.when { color: var(--muted); font-size: 16px; font-style: italic; }
+.entry .when { padding-top: 3px; }
+.what { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.2; }
+.where { color: var(--rose); font-size: 17px; }
+.desc { color: #cfc8bc; font-size: 17px; margin: 6px 0 0; }
+@media (max-width: 600px) { .entry { grid-template-columns: 1fr; } }
+
+.pub { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.pub-title { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.2; }
+.pub-meta { color: var(--muted); font-size: 17px; }
+.pub-meta strong { color: var(--ink); font-weight: 500; }
+.pub-links { display: flex; gap: 16px; font-size: 16px; margin-top: 4px; }
+
+/* ventures */
+.ventures { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.venture { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--blood); padding: 22px 22px 18px; display: flex; flex-direction: column; }
+.venture h3 { font-size: 30px; margin: 2px 0 4px; }
+.venture .tag { font-style: italic; margin: 0 0 10px; }
+.venture .desc { flex: 1; }
+.prize { color: var(--rose); font-size: 16px; margin: 14px 0 0; }
+
+/* cv page */
+.page { padding-block: 48px 64px; }
+.cv { display: flex; flex-wrap: wrap; gap: 48px; }
+.cv-side { flex: 1 1 260px; }
+.cv-main { flex: 999 1 560px; }
+.cv-main .block:first-child { padding-top: 0; }
+.side-block { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--line); }
+.lang { display: flex; justify-content: space-between; padding: 3px 0; }
+.lang span + span { color: var(--muted); font-style: italic; }
+
+footer { border-top: 1px solid var(--line); margin-top: 64px; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-block: 32px; color: var(--muted); font-size: 16px; }
+.foot .links { display: flex; flex-wrap: wrap; gap: 20px; }
+@media (max-width: 600px) { .top { position: static; } }

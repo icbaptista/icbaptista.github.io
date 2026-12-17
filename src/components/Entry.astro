@@ -1,0 +1,13 @@
+---
+import type { Entry } from '../data/cv';
+interface Props { item: Entry }
+const { item } = Astro.props;
+---
+<div class="entry">
+  <span class="when">{item.when}</span>
+  <div>
+    <div class="what">{item.what}</div>
+    <div class="where">{item.where}</div>
+    {item.desc && <p class="desc">{item.desc}</p>}
+  </div>
+</div>

@@ -1,0 +1,72 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Pub from '../components/Pub.astro';
+import Entry from '../components/Entry.astro';
+import Heading from '../components/Heading.astro';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+import { experience, education, ventures } from '../data/cv';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <figure class="arch">
+        <img src={url(profile.photo)} alt={`Portrait of ${profile.name}`} width="220" height="290" />
+      </figure>
+      <div class="hero-text">
+        <h1 class="name">{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+        <p class="aff">{profile.affiliation}</p>
+        <div class="buttons">
+          <a class="btn" href={url('/cv')}>Curriculum vitae</a>
+          {profile.links.map((l) => <a class="btn ghost" href={url(l.href)}>{l.label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="about">
+      <Heading text="About" />
+      <div class="about">
+        <div>{profile.bio.map((p) => <p>{p}</p>)}</div>
+        <div>
+          <h3>Research interests</h3>
+          <ul class="chips">{profile.interests.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="research">
+      <Heading text="Research" />
+      {publications.map((p) => <Pub pub={p} />)}
+      <p class="note">More on the way.</p>
+    </section>
+
+    <section class="block" id="experience">
+      <Heading text="Experience" />
+      {experience.map((e) => <Entry item={e} />)}
+    </section>
+
+    <section class="block" id="ventures">
+      <Heading text="Ventures & competitions" />
+      <div class="ventures">
+        {ventures.map((v) => (
+          <article class="venture">
+            <span class="when">{v.year}</span>
+            <h3>{v.name}</h3>
+            <p class="tag">{v.tagline}</p>
+            <p class="desc">{v.desc}</p>
+            <p class="prize">{v.prize}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <Heading text="Education" />
+      {education.map((e) => <Entry item={e} />)}
+    </section>
+  </div>
+</Base>
