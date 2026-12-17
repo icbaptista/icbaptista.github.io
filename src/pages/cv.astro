@@ -1,44 +1,33 @@
 ---
-import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Pub from '../components/Pub.astro';
 import Heading from '../components/Heading.astro';
+import MediaItem from '../components/MediaItem.astro';
+import { url } from '../lib/url';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
-import { experience, education, awards, leadership, skills, languages } from '../data/cv';
-const sections = [
-  { title: 'Experience', items: experience },
-  { title: 'Education', items: education },
-  { title: 'Honours & awards', items: awards },
-  { title: 'Leadership', items: leadership },
-];
+import { experience, education, awards, leadership, media, skills, languages } from '../data/cv';
 ---
 <Base title="CV">
-  <div class="wrap page cv">
-    <aside class="cv-side">
-      <h1 class="name small">Curriculum vitae</h1>
-      <p>{profile.role}<br />{profile.affiliation}</p>
-      {profile.cvPdf && <a class="btn" href={url(profile.cvPdf)}>Download PDF</a>}
-      {skills.map((g) => (
-        <div class="side-block">
-          <h3>{g.title}</h3>
-          <ul class="chips">{g.items.map((i) => <li>{i}</li>)}</ul>
-        </div>
-      ))}
-      <div class="side-block">
-        <h3>Languages</h3>
-        {languages.map((l) => <div class="lang"><span>{l.name}</span><span>{l.level}</span></div>)}
-      </div>
-    </aside>
-    <div class="cv-main">
-      {sections.slice(0, 2).map((s) => (
-        <section class="block"><Heading text={s.title} />{s.items.map((i) => <Entry item={i} />)}</section>
-      ))}
-      <section class="block"><Heading text="Research" />{publications.map((p) => <Pub pub={p} />)}</section>
-      {sections.slice(2).map((s) => (
-        <section class="block"><Heading text={s.title} />{s.items.map((i) => <Entry item={i} />)}</section>
-      ))}
-    </div>
-  </div>
+  <section class="cv-head">
+    <h1 class="name">Curriculum vitae</h1>
+    <p class="aff">{profile.name} · {profile.role} · {profile.affiliation}</p>
+    {profile.cvPdf && <p class="hero-links"><a href={url(profile.cvPdf)}>[download pdf]</a></p>}
+  </section>
+
+  <section class="block"><Heading n={1} text="Experience" />{experience.map((i) => <Entry item={i} />)}</section>
+  <section class="block"><Heading n={2} text="Education" />{education.map((i) => <Entry item={i} />)}</section>
+  <section class="block"><Heading n={3} text="Research" />{publications.map((p) => <Pub pub={p} />)}</section>
+  <section class="block"><Heading n={4} text="Honours & awards" />{awards.map((i) => <Entry item={i} />)}</section>
+  <section class="block"><Heading n={5} text="Leadership" />{leadership.map((i) => <Entry item={i} />)}</section>
+  {media.length > 0 && <section class="block"><Heading n={6} text="Talks & media" /><ul class="media-list">{media.map((m) => <MediaItem item={m} />)}</ul></section>}
+
+  <section class="block">
+    <Heading n={media.length > 0 ? 7 : 6} text="Skills" />
+    <dl class="skills">
+      {skills.map((g) => (<><dt>{g.title}</dt><dd>{g.items.join(' · ')}</dd></>))}
+      <dt>Languages</dt><dd>{languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(' · ')}</dd>
+    </dl>
+  </section>
 </Base>

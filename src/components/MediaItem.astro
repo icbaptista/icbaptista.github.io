@@ -1,0 +1,9 @@
+---
+import type { Media } from '../data/cv';
+interface Props { item: Media }
+const { item } = Astro.props;
+---
+<li class="media">
+  <span class="when">{item.year}</span>
+  <span><span class="kind">[{item.kind.toLowerCase()}]</span> <a href={item.href}>{item.title}</a> <span class="media-where">— {item.where}</span></span>
+</li>

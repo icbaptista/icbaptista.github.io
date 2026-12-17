@@ -3,7 +3,6 @@ export type Entry = { when: string; what: string; where: string; desc?: string }
 export const experience: Entry[] = [
   { when: 'Mar 2026 – now', what: 'AI Researcher', where: 'Instituto de Telecomunicações · SARDINE Lab', desc: 'Research assistant working on sustainable and multimodal AI systems, including vision-language models.' },
   { when: 'Jan – Dec 2025', what: 'AI MSc Research Fellow', where: 'Champalimaud Foundation', desc: 'Master’s thesis on interpretability for long-context and memory-augmented video-language models, from a human episodic-memory perspective.' },
-  { when: 'Aug – Dec 2024', what: 'AI Research Engineer (intern)', where: 'Glintt Global', desc: 'Developed, maintained and evaluated RAG systems on Azure: retrieval, vector search and databases.' },
   { when: 'Jun 2023 – Mar 2024', what: 'Android Developer', where: 'Altice Labs', desc: 'Smart fitness coach app with real-time exercise form monitoring, in Flutter with computer vision. Led client meetings.' },
 ];
 
@@ -13,15 +12,6 @@ export const education: Entry[] = [
   { when: '2019 – 2021', what: 'Computational Engineering', where: 'Aveiro University', desc: 'Physics (quantum physics and waves), Calculus III and computer simulation in MATLAB.' },
 ];
 
-export type Venture = { year: string; name: string; tagline: string; prize: string; desc: string };
-
-// Things you built and pitched yourself, shown apart from employment.
-export const ventures: Venture[] = [
-  { year: '2023', name: 'SUSANO', tagline: 'A secure conversational LLM for companies’ private data', prize: '1st prize · Empreende+ entrepreneurship contest', desc: 'Our pitch: a conversational LLM tailored to a company’s private data, designed with security first.' },
-  { year: '2022', name: 'SmartGains', tagline: 'A smart fitness coach that watches your form', prize: '1st prize · Aveiro Tech City Hackathon', desc: 'Built with my team at the hackathon: a Flutter app that uses computer vision to coach your workouts.' },
-  { year: '2022', name: 'Debating Society', tagline: 'Founded the university’s debating society', prize: 'Founder · Aveiro University', desc: 'Founded it in 2022 and still run it, learning how associations work and how to manage a team.' },
-];
-
 export const awards: Entry[] = [
   { when: '2023', what: 'Empreende+ entrepreneurship contest — 1st prize', where: 'Aveiro', desc: 'Pitch for SUSANO, a secure conversational LLM for companies’ private data.' },
   { when: '2022', what: 'Aveiro Tech City Hackathon — 1st prize', where: 'Aveiro', desc: 'SmartGains, a smart fitness coach app built in Flutter with computer vision.' },
@@ -29,7 +19,16 @@ export const awards: Entry[] = [
 ];
 
 export const leadership: Entry[] = [
-  { when: '2022 – now', what: 'Founder, Debating Society', where: 'Aveiro University', desc: 'Founded and run the university debating society.' },
+  { when: '2022 – now', what: 'Founder, Debating Society', where: 'Aveiro University', desc: 'Founded the university’s debating society and still run it: organising debates and managing the team.' },
+];
+
+export type Media = { year: string; kind: 'Talk' | 'Video' | 'Blog' | 'Press'; title: string; where: string; href: string };
+
+// Talks, videos, blog posts and press. Newest first. Paste links from LinkedIn's Featured section here.
+export const media: Media[] = [
+  // { year: '2025', kind: 'Blog', title: '...', where: 'European Leadership Academy', href: 'https://...' },
+  // { year: '2024', kind: 'Video', title: '...', where: 'YouTube', href: 'https://www.youtube.com/watch?v=...' },
+  { year: '2022', kind: 'Press', title: 'Hackathon to help identify sports talent — on our winning team, SmartGains', where: 'Altice Labs blog', href: 'https://www.alticelabs.com/blog/hackathon-to-help-identify-sports-talent/' },
 ];
 
 export const skills: { title: string; items: string[] }[] = [

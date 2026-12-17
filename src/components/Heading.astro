@@ -1,5 +1,6 @@
 ---
-interface Props { id?: string; text: string }
-const { id, text } = Astro.props;
+// Numbered section heading, like a paper: "§3  Experience"
+interface Props { id?: string; n?: number; text: string }
+const { id, n, text } = Astro.props;
 ---
-<h2 class="ornate" id={id}><span>{text}</span></h2>
+<h2 class="sec" id={id}>{n !== undefined && <span class="sec-n">§{n}</span>}{text}</h2>
