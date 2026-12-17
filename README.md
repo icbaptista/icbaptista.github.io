@@ -12,7 +12,7 @@ All content is in `src/data/`:
 
 To offer a CV download, put a phone-free PDF at `public/cv.pdf` and set `cvPdf: '/cv.pdf'` in `profile.ts`.
 
-The site is served under `/icb-portfolio` (see `base` in `astro.config.mjs`). With a custom domain, set `base` to `'/'`.
+The site is served at https://icbaptista.github.io (see `astro.config.mjs`).
 
 ## Running locally
 
