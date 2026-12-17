@@ -1,9 +1,22 @@
 ---
 import type { Media } from '../data/cv';
+import { url } from '../lib/url';
 interface Props { item: Media }
 const { item } = Astro.props;
+// YouTube links get their own thumbnail unless one is given.
+const yt = item.href.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
+const thumb = item.thumb ? url(item.thumb) : yt ? `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` : undefined;
 ---
 <li class="media">
-  <span class="when">{item.year}</span>
-  <span><span class="kind">[{item.kind.toLowerCase()}]</span> <a href={item.href}>{item.title}</a> <span class="media-where">— {item.where}</span></span>
+  {thumb ? (
+    <a class="thumb" href={item.href} tabindex="-1" aria-hidden="true">
+      <img src={thumb} alt="" loading="lazy" width="200" height="113" title={item.credit ? `Photo: ${item.credit}` : undefined} />
+      {yt && <span class="play" />}
+    </a>
+  ) : <span class="thumb empty" />}
+  <div>
+    <div class="when"><span class="kind">[{item.kind.toLowerCase()}]</span> {item.year}</div>
+    <a class="media-title" href={item.href}>{item.title}</a>
+    <div class="media-where">{item.where}</div>
+  </div>
 </li>

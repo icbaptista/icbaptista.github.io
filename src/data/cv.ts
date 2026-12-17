@@ -22,13 +22,22 @@ export const leadership: Entry[] = [
   { when: '2022 – now', what: 'Founder, Debating Society', where: 'Aveiro University', desc: 'Founded the university’s debating society and still run it: organising debates and managing the team.' },
 ];
 
-export type Media = { year: string; kind: 'Talk' | 'Video' | 'Blog' | 'Press'; title: string; where: string; href: string };
+export type Media = {
+  year: string;
+  kind: 'Talk' | 'Video' | 'Blog' | 'Press';
+  title: string;
+  where: string;
+  href: string;
+  thumb?: string;  // image in public/media/; YouTube links get their thumbnail automatically
+  credit?: string; // photo credit shown on hover
+};
 
 // Talks, videos, blog posts and press. Newest first. Paste links from LinkedIn's Featured section here.
 export const media: Media[] = [
   // { year: '2025', kind: 'Blog', title: '...', where: 'European Leadership Academy', href: 'https://...' },
   // { year: '2024', kind: 'Video', title: '...', where: 'YouTube', href: 'https://www.youtube.com/watch?v=...' },
-  { year: '2022', kind: 'Press', title: 'Hackathon to help identify sports talent — on our winning team, SmartGains', where: 'Altice Labs blog', href: 'https://www.alticelabs.com/blog/hackathon-to-help-identify-sports-talent/' },
+  // { year: '2023', kind: 'Press', title: '...', where: 'Universidade de Aveiro news', href: 'https://www.ua.pt/...', thumb: '/media/ua-empreende-2023.jpg', credit: 'Universidade de Aveiro' },
+  { year: '2022', kind: 'Press', title: 'Hackathon to help identify sports talent — on our winning team, SmartGains', where: 'Altice Labs blog', href: 'https://www.alticelabs.com/blog/hackathon-to-help-identify-sports-talent/', thumb: '/media/altice-hackathon-2022.jpg', credit: 'Altice Labs' },
 ];
 
 export const skills: { title: string; items: string[] }[] = [
